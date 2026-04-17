@@ -269,7 +269,12 @@ export const AsciiCanvas: React.FC<AsciiCanvasProps> = ({ options, onCapture }) 
             muted 
         />
         <canvas ref={hiddenCanvasRef} className="hidden" />
-        <canvas ref={canvasRef} className="block w-full h-full" />
+        <canvas 
+          ref={canvasRef} 
+          className="block w-full h-full" 
+          width={typeof window !== 'undefined' ? window.innerWidth : 800}
+          height={typeof window !== 'undefined' ? window.innerHeight : 600}
+        />
         
         {/* Floating Controls Container */}
         <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 flex items-center gap-8 z-40">
